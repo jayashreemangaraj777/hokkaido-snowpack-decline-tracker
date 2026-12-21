@@ -58,3 +58,20 @@ Mid-winter stays cold enough that even `+3°C` of warming keeps precipitation pr
 ## How to Run
 1. Open the notebook (`.ipynb`) in Google Colab or Jupyter.
 2. Run all cells sequentially—no API keys are required for the Open-Meteo archive or Esri satellite basemap.
+   
+### v2 Validation: Chronological Holdout & Multi-Basin Comparison
+To rigorously test forward generalization without random time-leakage, a physical indicator (**`Freezing_Days`** — days per month with mean temperature `≤ 0°C`) was added, and models were trained strictly on **2005–2020** and evaluated on unseen future years **2021–2025**.
+
+| Model | Validation Strategy | MAE (cm) | R² Score |
+| :--- | :--- | :---: | :---: |
+| **Random Forest (v2)** | Chronological (`2005–2020 → 2021–2025`) | 6.55 | 0.83 |
+| **Gradient Boosting (v2)** | Chronological (`2005–2020 → 2021–2025`) | 6.28 | 0.84 |
+
+Comparing the interior **Ishikari Basin** against coastal/urban **Sapporo** (`43.06°N, 141.35°E`) provides a real-world spatial analog to the `+3°C` warming simulation:
+
+| Site | MAE (cm) | R² Score | Avg Apr Temp (°C) | Avg Apr Snow (cm) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Ishikari Basin (Interior)** | 6.28 | 0.84 | 2.6 | 19.9 |
+| **Sapporo (Coastal/Urban)** | 9.45 | 0.71 | 5.5 | 10.9 |
+
+The **+2.9°C** natural warming shift from Ishikari to Sapporo corresponds to a **~45% lower April snowfall**, closely mirroring the simulated `+3°C` cliff (`19.3 cm → 10.7 cm`). Lower predictability in Sapporo (`R² = 0.71`) likely reflects stronger coastal/maritime moisture variability and urban heat-island effects.   
