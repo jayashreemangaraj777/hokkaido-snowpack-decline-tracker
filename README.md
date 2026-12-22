@@ -77,3 +77,8 @@ Comparing the interior **Ishikari Basin** against coastal/urban **Sapporo** (`43
 The **+2.9°C** natural warming shift from Ishikari to Sapporo corresponds to a **~45% lower April snowfall**, closely mirroring the simulated `+3°C` cliff (`19.3 cm → 10.7 cm`). Lower predictability in Sapporo (`R² = 0.71`) likely reflects stronger coastal/maritime moisture variability and urban heat-island effects.   
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jayashreemangaraj777/hokkaido-snowpack-decline-tracker/blob/main/hokkaido_snowpack_tracker.ipynb)
 https://hokkaido-snowpack-decline-tracker.streamlit.app/
+## Limitations & Methodological Notes
+* **Reanalysis vs. gauge observations:** Open-Meteo's ERA5 `snowfall_sum` is derived from reanalysis model parameterizations rather than direct ground-station snow-depth or Snow Water Equivalent (SWE) gauges.
+* **Tree-model extrapolation bounds:** Gradient Boosting cannot extrapolate beyond the temperature range seen during the 2005–2020 training period; extreme warming scenarios (`+3°C` to `+4°C`) may flatten at the edge of observed leaves.
+* **Confounded spatial comparison:** Comparing interior Ishikari Basin with coastal/urban Sapporo captures temperature differences alongside maritime moisture effects and urban heat-island influences—so it is an illustrative microclimate contrast rather than a controlled temperature-only experiment.
+* **Sample size:** The 2021–2025 cold-season holdout contains 30 monthly observations per site; results should be read alongside the naive seasonal mean baseline shown in the interactive app.
